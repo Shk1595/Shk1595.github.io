@@ -45,3 +45,8 @@ footer a{margin-right:14px}
 .lead{font-size:23px;margin:14px 0 4px}
 .costs{list-style:none;padding:0;margin:6px 0}.costs li{padding:3px 0}.costs b{color:var(--gold);font-weight:400}
 @media (max-width:520px){.media>*{width:180px}}
+
+.cta{margin:18px 0 8px}
+.storebadge{display:inline-block;line-height:0;border-radius:14px;box-shadow:4px 4px 0 var(--shadow);transition:transform .1s}
+.storebadge:hover{transform:translate(1px,1px)}
+.storebadge img{width:270px;max-width:80vw;height:auto;border-radius:14px}
