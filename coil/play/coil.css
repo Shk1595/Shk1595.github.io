@@ -331,3 +331,11 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .gs-mode .modeicon{width:52px;height:52px}
 .gs-mode span{font-family:var(--display);font-size:11px;letter-spacing:.1em;color:var(--gold)}
 .gs-keys{gap:12px 14px}
+/* Separate SOUND / MUSIC switches */
+.links .stog{font-family:var(--display);font-size:10px;letter-spacing:.1em;color:var(--cream2);padding:6px 0;box-shadow:inset 0 -2px 0 var(--ink4)}
+.links .stog b{color:var(--cream2);font-weight:700}
+.links .stog.on b{color:var(--lime)}
+.links{gap:18px;flex-wrap:wrap}
+.togrow .stog{flex:1 1 0;min-width:0;font-family:var(--display);font-weight:700;font-size:13px;padding:10px 6px;color:var(--cream2);background:var(--ink3);box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px var(--ink)}
+.togrow .stog.on{background:var(--lime);color:var(--ink)}
+.togrow .stog:active{transform:translate(2px,2px)}
