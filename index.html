@@ -38,9 +38,9 @@ nav a:hover{color:var(--text)}
 .hero p{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:40ch}
 
 /* Featured game */
-section.games{padding:64px 0 96px}
+section.games{padding:56px 0 72px}
 h2{margin:0 0 24px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.feature{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;padding:48px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:36px 48px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .app{display:flex;align-items:center;gap:16px}
 .app img{width:72px;height:72px;border-radius:17px;image-rendering:pixelated;box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.10)}
 .app h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.15}
@@ -49,7 +49,7 @@ h2{margin:0 0 24px;font-size:14px;font-weight:600;letter-spacing:.08em;text-tran
 .points{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .points li{position:relative;padding-left:26px;color:var(--muted);font-size:16px}
 .points li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
-.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:40px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
 .badge{position:relative;display:inline-flex;height:48px;border-radius:9px;transition:transform .2s ease,box-shadow .2s ease}
 .badge img{display:block;height:48px;width:auto}
 a.badge:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
@@ -62,9 +62,9 @@ a.badge:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
 .webplay span{display:flex;flex-direction:column;line-height:1.05}
 .webplay small{font-size:11px;font-weight:500;letter-spacing:.01em}
 .webplay b{font-size:19px;font-weight:600;letter-spacing:-.01em}
-.shots{position:relative;height:540px}
-.shots img{position:absolute;top:0;width:52%;height:auto;border-radius:22px;box-shadow:0 2px 6px rgba(0,0,0,.10),0 24px 48px rgba(0,0,0,.18)}
-.shots img:first-child{left:4%;transform:rotate(-4deg);top:18px}
+.shots{position:relative;height:370px;max-width:400px;width:100%;justify-self:center}
+.shots img{position:absolute;top:0;width:auto;height:340px;border-radius:22px;box-shadow:0 2px 6px rgba(0,0,0,.10),0 24px 48px rgba(0,0,0,.18)}
+.shots img:first-child{left:4%;transform:rotate(-4deg);top:22px}
 .shots img:last-child{right:4%;transform:rotate(4deg)}
 
 /* Contact + footer */
@@ -97,7 +97,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .hero{padding:64px 0 48px}
   .feature{grid-template-columns:1fr;padding:28px;gap:36px}
   .shots{height:auto;display:flex;justify-content:center;gap:14px}
-  .shots img{position:static;width:46%;max-width:220px;transform:none!important;animation:none!important}
+  .shots img{position:static;height:auto;width:40%;max-width:170px;transform:none!important;animation:none!important}
   nav{gap:20px}
 }
 @media (max-width:480px){
