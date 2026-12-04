@@ -68,11 +68,36 @@ section.contact{padding:72px 0;border-top:1px solid var(--line)}
 .contact a.mail:hover{border-bottom-color:var(--accent)}
 footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
+/* Coming soon on Google Play (plain label, no store badge until the listing exists) */
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 14px;border:1px dashed #c9c5be;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);background:#fff}
+.soon em{font-style:normal;font-weight:500;color:var(--accent)}
+.soon .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+
+/* Gentle motion */
+.reveal{animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.feature{transition:box-shadow .35s ease,transform .35s ease}
+.feature:hover{box-shadow:0 18px 40px rgba(22,21,26,.08);transform:translateY(-2px)}
+.app img{transition:transform .35s ease}
+.feature:hover .app img{transform:rotate(-3deg) scale(1.04)}
+.shots img:first-child{animation:floatA 7s ease-in-out infinite}
+.shots img:last-child{animation:floatB 8s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-10px)}}
+@keyframes floatB{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(3deg) translateY(-14px)}}
+.ctas .badge{transition:transform .2s ease}
+.ctas .badge:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){
+  .reveal{animation:none}
+  .shots img,.soon .dot{animation:none!important}
+  .feature,.feature:hover,.app img{transition:none;transform:none}
+}
+
 @media (max-width:860px){
   .hero{padding:64px 0 48px}
   .feature{grid-template-columns:1fr;padding:28px;gap:36px}
   .shots{height:auto;display:flex;justify-content:center;gap:14px}
-  .shots img{position:static;width:46%;max-width:220px;transform:none!important}
+  .shots img{position:static;width:46%;max-width:220px;transform:none!important;animation:none!important}
   nav{gap:20px}
 }
 @media (max-width:420px){
@@ -94,25 +119,26 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 <main>
   <section class="games" id="games">
     <div class="wrap">
-      <h2>Our games</h2>
-      <div class="feature">
+      <h2 class="reveal">Our games</h2>
+      <div class="feature reveal" style="--d:.08s">
         <div>
-          <div class="app">
+          <div class="app reveal" style="--d:.2s">
             <img src="/img/coil.png" alt="Coil: Retro Snake app icon" width="72" height="72">
-            <div><h3>Coil: Retro Snake</h3><small>Free on iPhone · Play on the web</small></div>
+            <div><h3>Coil: Retro Snake</h3><small>Free on iPhone · Play on the web · Android soon</small></div>
           </div>
-          <p class="lead">The classic snake, remastered in pixel art. Swipe, eat, grow, and don't bite yourself.</p>
-          <ul class="points">
+          <p class="lead reveal" style="--d:.28s">The classic snake, remastered in pixel art. Swipe, eat, grow, and don't bite yourself.</p>
+          <ul class="points reveal" style="--d:.36s">
             <li>Six modes, each in fast-paced Rush or calm Zen</li>
             <li>Snakes that come with their own worlds</li>
             <li>Original chiptune soundtrack</li>
           </ul>
-          <div class="ctas">
+          <div class="ctas reveal" style="--d:.44s">
             <a class="badge" href="https://apps.apple.com/app/id6830827616" aria-label="Download Coil: Retro Snake on the App Store"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
             <a class="btn" href="/coil/play/"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 10 6 0 12Z"/></svg>Play in browser</a>
           </div>
+          <div class="soon reveal" style="--d:.52s" role="note"><span class="dot" aria-hidden="true"></span>Google Play <em>Coming soon</em></div>
         </div>
-        <div class="shots" aria-hidden="true">
+        <div class="shots reveal" style="--d:.3s" aria-hidden="true">
           <img src="/media/coil/shot1.jpg" alt="" width="480" height="1040" loading="lazy">
           <img src="/media/coil/shot3.jpg" alt="" width="480" height="1040" loading="lazy">
         </div>
