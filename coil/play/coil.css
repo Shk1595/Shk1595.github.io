@@ -64,7 +64,8 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .ico svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
 .glow{animation:glow 1.2s steps(1) infinite}
 @keyframes glow{50%{outline:9px solid color-mix(in srgb,var(--accent) 22%,transparent);outline-offset:3px}}
-.newtag{position:absolute;top:-12px;right:-6px;font-family:var(--display);font-weight:700;font-size:8px;color:var(--ink);background:var(--gold);padding:3px 5px;box-shadow:0 0 0 2px var(--ink);transform:rotate(6deg);animation:blinkSoft .8s steps(1) infinite}
+.newtag{position:absolute;top:-11px;right:-6px;font-family:var(--display);font-weight:700;font-size:8px;line-height:8px;letter-spacing:1px;color:var(--ink);background:var(--gold);padding:4px 4px 4px 5px;box-shadow:0 0 0 2px var(--ink),3px 3px 0 2px var(--ink);animation:newBlink 1s steps(1) infinite;-webkit-font-smoothing:none;font-smooth:never}
+@keyframes newBlink{50%{background:var(--cream)}}
 @keyframes blinkSoft{50%{opacity:.6}}
 .blink{animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:.3}}
@@ -312,3 +313,11 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 #home.wide .home-col{height:auto;max-height:100%;justify-content:center}
 #home.wide .home-col .spacer{flex:0 0 22px}
 #home.wide .home-col .spacer:first-child{flex-basis:0}
+
+/* Apple's official App Store badge (unchanged artwork, clear space around it) */
+.asbadge{align-self:center;display:block;margin-top:18px;padding:0;line-height:0;transition:transform .08s}
+.asbadge img{display:block;width:160px;height:auto}
+.asbadge.small{margin-top:6px}
+.asbadge.small img{width:135px}
+.asbadge:hover{transform:translateY(-2px)}
+.as-note{align-self:center;margin-top:8px;font-size:16px;color:var(--cream2)}

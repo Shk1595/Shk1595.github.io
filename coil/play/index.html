@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Coil: Retro Snake, (c) 2026 Mindgrid Studio. All rights reserved. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,7 +14,7 @@
 <link rel="apple-touch-icon" href="/img/coil.png">
 <link rel="preload" href="fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="coil.css?v=5">
+<link rel="stylesheet" href="coil.css?v=6">
 </head>
 <body>
 <div id="bg" aria-hidden="true"><div class="far"></div><div class="near"></div></div>
@@ -42,9 +43,8 @@
         <button type="button" id="howBtn">HOW TO PLAY</button>
         <button type="button" id="setBtn">SETTINGS</button>
       </div>
-      <a class="appstore" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener">
-        <span class="as-small">GET IT ON THE</span><span class="as-big">APP STORE</span><span class="as-note">free on iPhone · leaderboards</span>
-      </a>
+      <a class="asbadge" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="160" height="53"></a>
+      <span class="as-note">free on iPhone · leaderboards</span>
       <a class="sitelink" href="/coil/">mindgridstudios.com</a>
     </div>
     <aside class="home-side" id="homeSide" hidden>
@@ -119,9 +119,7 @@
           <button class="btn cream" id="overHome" type="button"><i class="ico" data-icon="home"></i><b>HOME</b></button>
           <button class="btn gold" id="overSnakes" type="button"><b>SNAKES</b><small>snakes &amp; worlds</small></button>
         </div>
-        <a class="appstore small rise" style="--i:7" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener">
-          <span class="as-small">LEADERBOARDS ON THE</span><span class="as-big">APP STORE</span>
-        </a>
+        <a class="asbadge small rise" style="--i:7" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="135" height="45"></a>
         <p class="retry blink rise" style="--i:8">TAP ANYWHERE TO RETRY</p>
         <div class="spacer"></div>
       </div>
@@ -139,11 +137,6 @@
 <canvas id="wipe" aria-hidden="true"></canvas>
 <noscript><p style="color:#eedfbf;font:20px monospace;text-align:center;padding:40px">Coil needs JavaScript to run.</p></noscript>
 
-<script src="js/canvas.js?v=5"></script>
-<script src="js/catalog.js?v=5"></script>
-<script src="js/art.js?v=5"></script>
-<script src="js/engine.js?v=5"></script>
-<script src="js/audio.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/coil.js?v=6"></script>
 </body>
 </html>
