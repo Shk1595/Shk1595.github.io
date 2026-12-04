@@ -123,6 +123,7 @@
     styleLegendCache = {};
     updateModeChip();
     stylePads();
+    if (screen === 'game') updateSide();
   }
 
   // MARK: - Screens + checker wipe
@@ -186,7 +187,68 @@
     $('mcBest').textContent = b > 0 ? 'best ' + b : 'no score yet';
     modeIcon(S.mode, curSkin()).present($('modeIcon'));
   }
+  // MARK: - Wide screens (desktop / tablet landscape): side panels use the extra room
+  const isWide = () => { const w = innerWidth, h = innerHeight; return w >= 900 && h >= 540 && w / h >= 1.15; };
+  let stripKey = '';
+  function buildStrip(h) {
+    const strip = $('skinStrip');
+    const n = h < 820 ? 6 : 8;
+    const order = [...SKINS.filter(s => s.seasonal), ...SKINS.filter(s => !s.seasonal)];
+    let pick = order.slice(0, n);
+    if (!pick.some(s => s.id === S.skin)) pick[n - 1] = curSkin();
+    strip.style.setProperty('--cols', n === 6 ? 6 : 4);
+    strip.innerHTML = pick.map(s => `<button type="button" class="stile${s.id === S.skin ? ' on' : ''}" data-skin="${s.id}" title="${s.name}: ${worldById(s.world).name}">
+      <canvas data-pv="${s.id}"></canvas><b>${s.name}</b></button>`).join('');
+    const scale = pxScale();
+    const first = strip.querySelector('.stile');
+    const cssW = first.clientWidth - 10;
+    const cell = Math.max(5, Math.trunc((cssW / scale) / 8.6));
+    strip.querySelectorAll('canvas[data-pv]').forEach(cv => {
+      const sk = skinById(cv.dataset.pv);
+      sizeCanvas(cv, Art.preview(sk, worldById(sk.world), cell), scale);
+    });
+  }
+  $('skinStrip').addEventListener('click', e => {
+    const b = e.target.closest('[data-skin]');
+    if (!b || b.dataset.skin === S.skin) return;
+    ui(); sound.play('turn');
+    S.skin = b.dataset.skin; save(); applySkin();
+    $('skinStrip').querySelectorAll('.stile').forEach(t => t.classList.toggle('on', t.dataset.skin === S.skin));
+  });
+  $('allSnakes').addEventListener('click', () => { ui(); openSnakes(); });
+  function layoutHomeWide(on) {
+    const home = $('home'), side = $('homeSide'), wrap = $('demoWrap');
+    home.classList.toggle('wide', on);
+    side.hidden = !on;
+    if (on) {
+      if (wrap.parentNode !== $('demoSlot')) $('demoSlot').appendChild(wrap);
+    } else if (wrap.parentNode === $('demoSlot')) {
+      const col = document.querySelector('.home-col');
+      col.insertBefore(wrap, $('modeChip').previousElementSibling);
+    }
+  }
   function layoutHome() {
+    const wideNow = isWide();
+    layoutHomeWide(wideNow);
+    if (wideNow) {
+      const col = document.querySelector('.home-col');
+      const h = $('home').clientHeight;
+      col.classList.remove('compact', 'nodemo');
+      col.classList.toggle('short', h < 700);
+      $('logo').style.setProperty('--logo', (h < 700 ? 88 : 112) + 'px');
+      const key = (h < 820 ? 6 : 8) + ':' + $('homeSide').clientWidth;
+      if (key !== stripKey) { stripKey = key; buildStrip(h); }
+      const scale = pxScale();
+      const sideW = $('homeSide').clientWidth;
+      const rest = $('homeSide').offsetHeight - $('demoSlot').offsetHeight;
+      const maxW = (sideW - 6) / scale, maxH = Math.max(120, Math.min(h - 48 - rest, sideW * 0.55)) / scale;
+      let cell = Math.max(6, Math.trunc(Math.min(maxW / 14.5, maxH / 7.5)));
+      const size = c => { const f = BoardGeom.frameFor(c); return [14 * c + f * 2, 7 * c + f * 2]; };
+      while (cell > 6 && (size(cell)[0] > maxW || size(cell)[1] > maxH)) cell--;
+      demo.setCell(Math.min(cell, 44));
+      demo.board = null;
+      return;
+    }
     const col = document.querySelector('.home-col');
     const h = $('home').clientHeight, w = col.clientWidth - 32;
     const compact = h < 620;
@@ -250,6 +312,7 @@
     $('flies').innerHTML = '';
     hud = {};
     renderOverlay();
+    updateSide();
   });
   engine.on('phase', p => {
     renderOverlay();
@@ -299,6 +362,7 @@
     if (r.score > bestFor(key)) S.bests[key] = r.score;
     S.games = (S.games || 0) + 1;
     save();
+    updateSide();
     showGameOver(r);
   });
 
@@ -516,6 +580,9 @@
     const cs = getComputedStyle(g);
     const gw = g.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const gh = g.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const wideNow = isWide();
+    layoutGameWide(wideNow);
+    if (wideNow) return layoutBoard(gw, gh);
     const landscapeShort = gh < 520 && gw > gh;
     const padsOn = S.pads && !landscapeShort;
     $('pads').hidden = !padsOn;
@@ -524,22 +591,77 @@
     const headH = $('ghead').offsetHeight || 92;
     const padsH = padsOn ? padH + 10 + 6 + 9 : 0;
     const chrome = headH + 12 + padsH + 7 + 16;
-    const scale = pxScale();
-    const availW = Math.min(gw - 16, 720) - 6;
-    const availH = Math.max(160, gh - chrome) - 6;
-    const aw = Math.floor(availW / scale), ah = Math.floor(availH / scale);
+    fitBoard(Math.min(gw - 16, 720) - 6, Math.max(160, gh - chrome) - 6);
+    const W = $('board').width;
+    $('gameCol').style.setProperty('--colw', Math.max(W * gScale + 6, Math.min(gw - 16, 300)) + 'px');
+    snapBoard();
+  }
+  // Pick the biggest board that fits: cell size up to 44, and on very large screens
+  // two device pixels per canvas pixel (still whole pixels, still crisp).
+  let gScale = 1;
+  function fitBoard(availW, availH) {
     const size = c => { const f = BoardGeom.frameFor(c); return [13 * c + f * 2, 20 * c + f * 2]; };
-    let cell = Math.max(8, Math.trunc(Math.min(aw / 13.5, ah / 20.5)));
-    while (cell > 8 && (size(cell)[0] > aw || size(cell)[1] > ah)) cell--;
-    while (cell < 44 && size(cell + 1)[0] <= aw && size(cell + 1)[1] <= ah) cell++;
-    cell = Math.min(cell, 44);
+    const best = scale => {
+      const aw = Math.floor(availW / scale), ah = Math.floor(availH / scale);
+      let cell = Math.max(8, Math.trunc(Math.min(aw / 13.5, ah / 20.5)));
+      while (cell > 8 && (size(cell)[0] > aw || size(cell)[1] > ah)) cell--;
+      while (cell < 44 && size(cell + 1)[0] <= aw && size(cell + 1)[1] <= ah) cell++;
+      return Math.min(cell, 44);
+    };
+    let scale = pxScale(), cell = best(scale);
+    if (cell >= 44) {
+      const c2 = best(scale * 2);
+      if (c2 >= 20 && size(c2)[1] * scale * 2 > size(cell)[1] * scale * 1.08) { scale *= 2; cell = c2; }
+    }
+    gScale = scale;
     engine.setGeometry(cell);
     const [W, H] = size(cell);
     const board = $('board');
     board.width = W; board.height = H;
     board.style.width = W * scale + 'px';
     board.style.height = H * scale + 'px';
-    $('gameCol').style.setProperty('--colw', Math.max(W * scale + 6, Math.min(gw - 16, 300)) + 'px');
+  }
+  function layoutGameWide(on) {
+    const g = $('game'), ghead = $('ghead'), pads = $('pads'), col = $('gameCol');
+    g.classList.toggle('wide', on);
+    $('gLeft').hidden = !on; $('gRight').hidden = !on;
+    if (on) {
+      if (ghead.parentNode !== $('gLeft')) $('gLeft').prepend(ghead);
+      if (pads.parentNode !== $('padSlot')) $('padSlot').appendChild(pads);
+      pads.hidden = !S.pads;
+      pads.style.setProperty('--padh', '72px');
+      updateSide();
+    } else {
+      if (ghead.parentNode !== col) col.insertBefore(ghead, $('stage'));
+      if (pads.parentNode !== col) col.insertBefore(pads, col.lastElementChild);
+    }
+  }
+  function layoutBoard(gw, gh) {
+    const sideW = Math.round(Math.max(230, Math.min(300, gw * 0.2)));
+    const gap = Math.round(Math.max(24, Math.min(56, gw * 0.03)));
+    $('game').style.setProperty('--sidew', sideW + 'px');
+    $('game').style.setProperty('--gap', gap + 'px');
+    fitBoard(gw - 2 * sideW - 2 * gap - 24 - 6, gh - 40 - 6);
+    $('gameCol').style.setProperty('--colw', ($('board').width * gScale + 6) + 'px');
+    snapBoard();
+  }
+  function updateSide() {
+    if ($('gLeft').hidden) return;
+    const c = engine.config || cfg(), sk = curSkin();
+    modeIcon(c.mode || S.mode, sk).present($('gModeIcon'));
+    $('gModeName').textContent = c.label || cfg().label;
+    $('gModePace').textContent = c.zen ? 'ZEN · one calm pace' : 'RUSH · speeds up';
+    $('gBestHere').textContent = bestFor(c.key || cfg().key);
+    $('gGames').textContent = (S.games || 0) + ' games played';
+    const lg = legendHTML(c);
+    $('gLegend').innerHTML = lg || '<div class="gs-plain">Plain apples: +10 × level.<br>Every 4th drops a $ coin.</div>';
+    paintKeys($('gLegend'));
+    sizeCanvas($('gSkinPv'), Art.preview(sk, worldById(sk.world), 7), pxScale());
+    $('gSkinName').textContent = sk.name;
+    $('gWorldName').textContent = worldById(sk.world).name;
+  }
+  function snapBoard() {
+    const board = $('board');
     // Snap the board to the device-pixel grid.
     board.style.transform = '';
     const r = board.getBoundingClientRect(), d = dprNow();
@@ -551,7 +673,7 @@
   function configureFX() {
     const g = $('game'), fxEl = $('fx');
     const gr = g.getBoundingClientRect(), br = $('board').getBoundingClientRect();
-    const scale = pxScale();
+    const scale = gScale;
     const bl = br.left - gr.left, bt = br.top - gr.top;
     const ox = Math.ceil(bl / scale), oy = Math.ceil(bt / scale);
     const w = Math.ceil(gr.width / scale) + 2, h = Math.ceil(gr.height / scale) + 2;
