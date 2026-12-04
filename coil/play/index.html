@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#170d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Play Coil: Retro Snake in your browser</title>
+<meta name="description" content="Play Coil: Retro Snake free in your browser. Six modes in RUSH and ZEN, 19 pixel-art snakes with their own worlds. Swipe, tap the pads or use the arrow keys.">
+<link rel="icon" href="/img/coil.png">
+<link rel="apple-touch-icon" href="/img/coil.png">
+<link rel="preload" href="fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="coil.css?v=4">
+</head>
+<body>
+<div id="bg" aria-hidden="true"><div class="far"></div><div class="near"></div></div>
+
+<div id="app">
+  <!-- HOME -->
+  <section id="home" class="screen" aria-label="Coil home">
+    <div class="col home-col">
+      <div class="spacer"></div>
+      <h1 class="logo" id="logo" aria-label="Coil"><span>C</span><span>O</span><span>I</span><span>L</span></h1>
+      <div class="tagline" aria-label="a retro snake"><span id="typed"></span><i class="cursor"></i></div>
+      <div class="spacer"></div>
+      <div class="demo-wrap" id="demoWrap"><canvas id="demo" aria-label="Demo of the snake game"></canvas></div>
+      <div class="spacer"></div>
+      <button class="modechip" id="modeChip" type="button">
+        <canvas class="modeicon" id="modeIcon" width="26" height="26"></canvas>
+        <span class="mc-text"><small class="label">MODE</small><b id="mcLabel">CLASSIC</b><span class="mc-best" id="mcBest">no score yet</span></span>
+        <span class="chev">&gt;</span>
+      </button>
+      <button class="btn big play glow" id="playBtn" type="button"><i class="ico" data-icon="play"></i>PLAY</button>
+      <div class="row">
+        <button class="btn xmas" id="xmasBtn" type="button"><b>CHRISTMAS</b><small id="xmasSub">shuffle a world</small><span class="newtag">NEW</span></button>
+        <button class="btn gold" id="snakesBtn" type="button"><b>SNAKES</b><small>snakes &amp; worlds</small></button>
+      </div>
+      <div class="links">
+        <button type="button" id="howBtn">HOW TO PLAY</button>
+        <button type="button" id="setBtn">SETTINGS</button>
+      </div>
+      <a class="appstore" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener">
+        <span class="as-small">GET IT ON THE</span><span class="as-big">APP STORE</span><span class="as-note">free on iPhone · leaderboards</span>
+      </a>
+      <a class="sitelink" href="/coil/">mindgridstudios.com</a>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen" hidden aria-label="Coil game">
+    <div class="col game-col" id="gameCol">
+      <div class="gspacer"></div>
+      <div class="ghead" id="ghead">
+        <div class="topbar">
+          <button class="sq" id="pauseBtn" type="button" aria-label="Pause"><i class="ico" data-icon="pause"></i></button>
+          <div class="scorebox"><small class="label">SCORE</small><b id="score">0</b></div>
+          <div class="bestbox"><small class="label">BEST</small><b id="best">0</b><span class="coins"><i class="coin"></i><b id="coins">0</b></span></div>
+        </div>
+        <div class="levelbar" id="levelbar">
+          <span class="lv" id="lv">LV 1</span>
+          <span class="modetag" id="modeTag" hidden></span>
+          <span class="pips" id="pips"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="lvtext" id="lvText">5 to level up</span>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="board" aria-label="Snake board"></canvas>
+        <div class="banners" id="banners"></div>
+        <div class="ov" id="ov"></div>
+      </div>
+      <div class="pads" id="pads">
+        <button class="pad" id="padA" type="button" aria-label="Move left"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4.5 0 30 15 4.5 30Z"/></svg></button>
+        <button class="pad" id="padB" type="button" aria-label="Move right"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4.5 0 30 15 4.5 30Z"/></svg></button>
+      </div>
+      <div class="gspacer"></div>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div id="flies" aria-hidden="true"></div>
+
+    <div class="over" id="over" hidden>
+      <div class="over-col">
+        <div class="spacer"></div>
+        <div class="over-banner" id="overBanner">GAME OVER</div>
+        <div class="over-tag" id="overTag" hidden>NEW BEST!</div>
+        <div class="over-scores rise" style="--i:1">
+          <div class="sbox"><small class="label">SCORE</small><b id="overScore">0</b></div>
+          <div class="sbox"><small class="label">BEST</small><b id="overBest" class="goldtxt">0</b></div>
+        </div>
+        <p class="over-setup rise" style="--i:3" id="overSetup"></p>
+        <button class="btn big play shine rise" style="--i:5" id="againBtn" type="button"><i class="ico" data-icon="play"></i>PLAY AGAIN</button>
+        <div class="row rise" style="--i:6">
+          <button class="btn cream" id="overHome" type="button"><i class="ico" data-icon="home"></i><b>HOME</b></button>
+          <button class="btn gold" id="overSnakes" type="button"><b>SNAKES</b><small>snakes &amp; worlds</small></button>
+        </div>
+        <a class="appstore small rise" style="--i:7" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener">
+          <span class="as-small">LEADERBOARDS ON THE</span><span class="as-big">APP STORE</span>
+        </a>
+        <p class="retry blink rise" style="--i:8">TAP ANYWHERE TO RETRY</p>
+        <div class="spacer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEETS -->
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+    <div class="sheet-scrim" id="sheetScrim"></div>
+    <div class="sheet-panel" id="sheetPanel"></div>
+  </div>
+</div>
+
+<div class="crt" aria-hidden="true"><div class="band"></div></div>
+<canvas id="wipe" aria-hidden="true"></canvas>
+<noscript><p style="color:#eedfbf;font:20px monospace;text-align:center;padding:40px">Coil needs JavaScript to run.</p></noscript>
+
+<script src="js/canvas.js?v=4"></script>
+<script src="js/catalog.js?v=4"></script>
+<script src="js/art.js?v=4"></script>
+<script src="js/engine.js?v=4"></script>
+<script src="js/audio.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>
