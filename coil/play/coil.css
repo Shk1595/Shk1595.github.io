@@ -321,3 +321,13 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .asbadge.small img{width:135px}
 .asbadge:hover{transform:translateY(-2px)}
 .as-note{align-self:center;margin-top:8px;font-size:16px;color:var(--cream2)}
+
+/* NEW tags keep their own ink text inside cards and buttons */
+.scard .newtag,.btn .newtag,.stile .newtag{color:var(--ink);font-size:8px;line-height:8px;font-family:var(--display);font-weight:700}
+/* Home snake strip: full names */
+.stile b{font-size:9px;letter-spacing:0;overflow:visible;text-overflow:clip}
+/* Desktop side panels: score on the left; mode, snake and keys on the right */
+.gs-box.gs-mode,.gs-box.gs-skin{flex-direction:row;align-items:center;gap:14px}
+.gs-mode .modeicon{width:52px;height:52px}
+.gs-mode span{font-family:var(--display);font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.gs-keys{gap:12px 14px}
