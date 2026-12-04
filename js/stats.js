@@ -4,7 +4,13 @@
    Google Play badge as click/google-play-soon (Android demand). */
 (function () {
   'use strict';
-  var on = /(^|\.)mindgridstudios\.com$/.test(location.hostname) && navigator.doNotTrack !== '1';
+  // Owner opt-out: open any page with #nocount on a device to stop counting it there (#count undoes it).
+  try {
+    if (location.hash === '#nocount') { localStorage.setItem('mg.nocount', '1'); alert('This browser is no longer counted in Mindgrid Studio stats.'); }
+    if (location.hash === '#count') { localStorage.removeItem('mg.nocount'); alert('This browser is counted again.'); }
+  } catch (e) { /* private mode */ }
+  var skip = false; try { skip = localStorage.getItem('mg.nocount') === '1'; } catch (e) { /* private mode */ }
+  var on = /(^|\.)mindgridstudios\.com$/.test(location.hostname) && navigator.doNotTrack !== '1' && !skip;
   if (!on) return;
   function send(path, title, event) {
     var q = new URLSearchParams({ p: path, t: title || path,
