@@ -9,12 +9,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Play Coil: Retro Snake in your browser</title>
-<meta name="description" content="Play Coil: Retro Snake free in your browser. Six modes in RUSH and ZEN, 19 pixel-art snakes with their own worlds. Swipe, tap the pads or use the arrow keys.">
+<meta name="description" content="Play Coil: Retro Snake free in your browser. Six modes in RUSH and ZEN, four pixel-art snakes with their own worlds. Swipe or use the arrow keys.">
 <link rel="icon" href="/img/coil.png">
 <link rel="apple-touch-icon" href="/img/coil.png">
 <link rel="preload" href="fonts/Silkscreen-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="coil.css?v=9">
+<link rel="stylesheet" href="coil.css?v=10">
 </head>
 <body>
 <div id="bg" aria-hidden="true"><div class="far"></div><div class="near"></div></div>
@@ -44,13 +44,13 @@
         <span data-stog-slot="sound"></span><span data-stog-slot="music"></span>
       </div>
       <a class="asbadge" href="https://apps.apple.com/app/id6830827616" target="_blank" rel="noopener"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="160" height="53"></a>
-      <span class="as-note">free on iPhone · leaderboards</span>
+      <span class="as-note">free on iPhone · 15 more snakes</span>
       <a class="sitelink" href="/coil/">mindgridstudios.com</a>
     </div>
     <aside class="home-side" id="homeSide" hidden>
-      <div class="feats"><span>6 MODES</span><i></i><span>RUSH &amp; ZEN</span><i></i><span>19 WORLDS</span></div>
+      <div class="feats"><span>6 MODES</span><i></i><span>RUSH &amp; ZEN</span><i></i><span>4 SNAKES</span></div>
       <div class="demo-slot" id="demoSlot"></div>
-      <div class="strip-head"><small class="label">PICK A SNAKE</small><button type="button" id="allSnakes">ALL 19 &gt;</button></div>
+      <div class="strip-head"><small class="label">PICK A SNAKE</small><button type="button" id="allSnakes">MORE &gt;</button></div>
       <div class="skinstrip" id="skinStrip"></div>
       <div class="keyrow"><span class="kbd">ENTER</span> play <span class="kbd">ARROWS</span> steer <span class="kbd">SPACE</span> pause</div>
     </aside>
@@ -62,7 +62,11 @@
       <div class="gspacer"></div>
       <div class="ghead" id="ghead">
         <div class="topbar">
-          <button class="sq" id="pauseBtn" type="button" aria-label="Pause"><i class="ico" data-icon="pause"></i></button>
+          <div class="tbtns">
+            <button class="sq" id="pauseBtn" type="button" aria-label="Pause"><i class="ico" data-icon="pause"></i></button>
+            <button class="sq tog" type="button" data-stog="sound" aria-label="Sound on"><i class="ico" data-icon="sound"></i></button>
+            <button class="sq tog" type="button" data-stog="music" aria-label="Music on"><i class="ico" data-icon="music"></i></button>
+          </div>
           <div class="scorebox"><small class="label">SCORE</small><b id="score">0</b></div>
           <div class="bestbox"><small class="label">BEST</small><b id="best">0</b><span class="coins"><i class="coin"></i><b id="coins">0</b></span></div>
         </div>
@@ -132,6 +136,6 @@
 <canvas id="wipe" aria-hidden="true"></canvas>
 <noscript><p style="color:#eedfbf;font:20px monospace;text-align:center;padding:40px">Coil needs JavaScript to run.</p></noscript>
 
-<script src="js/coil.js?v=9"></script>
+<script src="js/coil.js?v=10"></script>
 </body>
 </html>

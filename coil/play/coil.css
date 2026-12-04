@@ -286,8 +286,10 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .gleft .bestbox>small{flex:none}
 .gleft .bestbox>b{font-size:26px;margin-right:auto;margin-left:12px}
 .gleft .coins{font-size:16px}
-.gleft .sq{order:3;width:auto;height:auto;padding:12px;display:flex;gap:10px;justify-content:center;font-family:var(--display);font-weight:700;font-size:14px}
-.gleft .sq::after{content:attr(aria-label);text-transform:uppercase}
+.gleft .tbtns{order:3}
+#gLeft #pauseBtn{flex:1 1 auto;width:auto;height:auto;padding:12px;display:flex;gap:10px;justify-content:center;font-family:var(--display);font-weight:700;font-size:14px}
+#gLeft .sq.tog{width:46px;height:auto}
+#gLeft #pauseBtn::after{content:attr(aria-label);text-transform:uppercase}
 .gleft .levelbar{margin-top:0;flex-wrap:wrap;row-gap:8px;padding:12px 14px;background:var(--ink2);box-shadow:inset 0 0 0 2px var(--ink3),6px 6px 0 var(--inkdeep)}
 .gleft .pips{flex-basis:100%;order:3}
 .gleft .pips i{height:10px}
@@ -339,3 +341,19 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .togrow .stog{flex:1 1 0;min-width:0;font-family:var(--display);font-weight:700;font-size:13px;padding:10px 6px;color:var(--cream2);background:var(--ink3);box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px var(--ink)}
 .togrow .stog.on{background:var(--lime);color:var(--ink)}
 .togrow .stog:active{transform:translate(2px,2px)}
+
+/* In-game SOUND / MUSIC switches next to pause */
+.tbtns{display:flex;gap:12px;align-items:stretch}
+.sq.tog{position:relative;background:var(--ink3);color:var(--cream2)}
+.sq.tog.on{background:var(--lime);color:var(--ink)}
+.sq.tog:not(.on)::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:3px;background:var(--red);transform:rotate(-45deg);box-shadow:0 0 0 1px var(--ink)}
+@media (max-width:360px){.tbtns{gap:8px}.tbtns .sq{width:38px;height:38px}}
+/* "+15 more on iPhone" card in the Snakes sheet */
+.scard.more{justify-content:center;align-items:center;text-align:center;gap:10px;text-decoration:none;box-shadow:inset 0 0 0 2px var(--gold);min-height:120px}
+.scard.more b{font-size:18px;color:var(--gold)}
+.scard.more img{width:120px;height:auto}
+/* Phone top bar: pause + two small switches, score in the gap, best on the right */
+#gameCol .topbar .scorebox{position:static;transform:none}
+#gameCol .tbtns{gap:8px;align-items:center}
+#gameCol .sq.tog{width:36px;height:36px}
+#gameCol .sq.tog .ico{width:16px;height:16px}
