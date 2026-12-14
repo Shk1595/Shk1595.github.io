@@ -36,6 +36,7 @@ nav a:hover{color:var(--text)}
 .hero{padding:96px 0 72px}
 .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
 .hero h1{margin:0;font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:750;max-width:14ch}
+.hero p a{color:var(--accent)}
 .hero p{margin:22px 0 0;font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:40ch}
 
 /* Featured game */
@@ -48,6 +49,7 @@ h2{margin:0 0 24px;font-size:14px;font-weight:600;letter-spacing:.08em;text-tran
 .app small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 .feature p.lead{margin:24px 0 0;font-size:18px;max-width:44ch}
 .points{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.points a{color:var(--accent)}
 .points li{position:relative;padding-left:26px;color:var(--muted);font-size:16px}
 .points li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:36px}
@@ -123,11 +125,19 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 <header>
   <div class="wrap">
     <a class="brand" href="/" aria-label="Mindgrid Studio home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Mindgrid <span>Studio</span></a>
-    <nav><a href="#games">Games</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#games">Games</a><a href="/about.html">About</a><a href="/coil/how-to-play.html">Coil guide</a><a href="/support.html">Support</a><a href="/contact.html">Contact</a></nav>
   </div>
 </header>
 
 <main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow reveal">Independent game studio</span>
+      <h1 class="reveal" style="--d:.06s">Small games, made with care.</h1>
+      <p class="reveal" style="--d:.12s">Mindgrid Studio makes polished little games for iPhone and the web: easy to pick up, hard to put down, with no accounts and no fuss. <a href="/about.html">More about us</a>.</p>
+    </div>
+  </section>
+
   <section class="games" id="games">
     <div class="wrap">
       <h2 class="reveal">Our games</h2>
@@ -138,6 +148,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
             <div><h3>Coil: Retro Snake</h3></div>
           </div>
           <p class="lead reveal" style="--d:.28s">The classic snake, remastered in pixel art. Swipe, eat, grow, and don't bite yourself.</p>
+          <ul class="points reveal" style="--d:.34s">
+            <li>Six modes across two styles of play, Rush and Zen</li>
+            <li>Twin apples that flip your snake, and portals that jump you across the board</li>
+            <li>Snakes that each come with their own pixel-art world</li>
+            <li>Free on iPhone, and free to play in your browser. New to it? Read the <a href="/coil/how-to-play.html">Coil guide</a>.</li>
+          </ul>
           <div class="ctas reveal" style="--d:.44s">
             <a class="badge" href="https://apps.apple.com/app/id6830827616" aria-label="Download Coil: Retro Snake on the App Store"><img src="/img/appstore-badge.svg" alt="Download on the App Store" width="144" height="48"></a>
             <span class="badge soon-badge" role="img" aria-label="Google Play: coming soon"><img src="/img/googleplay-badge.png" alt="" width="161" height="48"><em>Coming soon</em></span>
@@ -149,8 +165,22 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
           </div>
         </div>
         <div class="shots reveal" style="--d:.3s" aria-hidden="true">
-          <img src="/media/coil/shot1.jpg" alt="" width="480" height="1040" loading="lazy">
-          <img src="/media/coil/shot3.jpg" alt="" width="480" height="1040" loading="lazy">
+          <img src="/media/coil/shot1.jpg" alt="Coil: Retro Snake screenshot" width="480" height="1040" loading="lazy">
+          <img src="/media/coil/shot3.jpg" alt="Coil: Retro Snake screenshot" width="480" height="1040" loading="lazy">
+        </div>
+      </div>
+      <div class="feature reveal" style="--d:.12s;margin-top:28px">
+        <div>
+          <div class="app">
+            <img src="/img/2048.png" alt="2048 Steps app icon" width="72" height="72">
+            <div><h3>2048 Steps</h3><small>Number puzzle for iPhone · in App Store review</small></div>
+          </div>
+          <p class="lead">2048 with a twist: each swipe moves the tiles one step, and you can see the next tile coming. Plan ahead and chase the gold milestones.</p>
+          <div class="ctas"><a class="badge webplay" href="/2048/" aria-label="Learn more about 2048 Steps"><span><small>Coming to iPhone</small><b>See the game</b></span></a></div>
+        </div>
+        <div class="shots" aria-hidden="true">
+          <img src="/media/2048/shot1.jpg" alt="2048 Steps screenshot" width="480" height="1040" loading="lazy">
+          <img src="/media/2048/shot2.jpg" alt="2048 Steps screenshot" width="480" height="1040" loading="lazy">
         </div>
       </div>
     </div>
@@ -164,7 +194,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   </section>
 </main>
 
-<footer><div class="wrap foot">© 2026 Mindgrid Studio. All rights reserved.<a href="/website-privacy.html">Website privacy</a></div></footer>
+<footer><div class="wrap foot"><span>© 2026 Mindgrid Studio. All rights reserved.</span><span style="display:flex;flex-wrap:wrap;gap:8px 18px"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/support.html">Support</a><a href="/website-privacy.html">Website privacy</a><a href="/privacy.html">App privacy</a></span></div></footer>
 <script src="/js/stats.js" defer></script>
 </body>
 </html>
